@@ -14,8 +14,8 @@
     "@tauri-apps/plugin-shell": "2.6.0"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.13.0",
+    "@tauri-apps/cli": "2.13.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   }
 }
