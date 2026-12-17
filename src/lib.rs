@@ -58,7 +58,6 @@ fn get_outputs(midi_out: &midir::MidiOutput) -> Result<Vec<(String, String)>, St
 }
 
 #[tauri::command(async)]
-#[cfg_attr(feature = "specta", specta::specta)]
 fn open_input<R: tauri::Runtime>(
     app: tauri::AppHandle<R>,
     state: tauri::State<State>,
@@ -109,7 +108,6 @@ fn open_input<R: tauri::Runtime>(
 }
 
 #[tauri::command(async)]
-#[cfg_attr(feature = "specta", specta::specta)]
 fn close_input(state: tauri::State<State>, id: String) {
     let mut state = state.lock().unwrap_or_else(PoisonError::into_inner);
 
@@ -119,7 +117,6 @@ fn close_input(state: tauri::State<State>, id: String) {
 }
 
 #[tauri::command(async)]
-#[cfg_attr(feature = "specta", specta::specta)]
 fn open_output(state: tauri::State<State>, id: String) -> Result<(), String> {
     let mut state = state.lock().unwrap_or_else(PoisonError::into_inner);
 
@@ -145,7 +142,6 @@ fn open_output(state: tauri::State<State>, id: String) -> Result<(), String> {
 }
 
 #[tauri::command(async)]
-#[cfg_attr(feature = "specta", specta::specta)]
 fn close_output(state: tauri::State<State>, id: String) {
     let mut state = state.lock().unwrap_or_else(PoisonError::into_inner);
 
@@ -155,7 +151,6 @@ fn close_output(state: tauri::State<State>, id: String) {
 }
 
 #[tauri::command(async)]
-#[cfg_attr(feature = "specta", specta::specta)]
 fn output_send(
     tstate: tauri::State<State>,
     id: String,
